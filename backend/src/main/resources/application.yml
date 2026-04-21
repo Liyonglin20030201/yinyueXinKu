@@ -1,0 +1,79 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: xinkumusic-backend
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/xinkumusic?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+    timeout: 10000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-wait: -1ms
+        max-idle: 8
+        min-idle: 0
+  
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  
+  mvc:
+    static-path-pattern: /static/**
+  
+  web:
+    resources:
+      static-locations: classpath:/static/,file:${file.upload-path}/
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.xinkumusic.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# JWT配置
+jwt:
+  secret: xinkumusic-jwt-secret-key-2024-very-long-secret-key-for-security
+  expiration: 604800000  # 7天，单位毫秒
+  header: Authorization
+  prefix: Bearer 
+
+# 文件上传配置
+file:
+  upload-path: D:/githubli/xinkuyinyue/yinyueXinKu/upload/
+  access-url: http://localhost:8080/api/static/
+  music:
+    path: music/
+    allowed-types: mp3,flac,wav,aac
+  image:
+    path: image/
+    allowed-types: jpg,jpeg,png,gif,webp
+  avatar:
+    path: avatar/
+    allowed-types: jpg,jpeg,png,gif,webp
+
+# 日志配置
+logging:
+  level:
+    com.xinkumusic: debug
+    org.springframework.web: info
