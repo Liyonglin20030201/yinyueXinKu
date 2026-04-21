@@ -157,7 +157,7 @@ const sendCode = () => {
     return
   }
   
-  ElMessage.success('验证码已发送（测试环境：任意6位数字即可）
+  ElMessage.success('验证码已发送（测试环境：任意6位数字即可）')
   countdown.value = 60
   countdownTimer = setInterval(() => {
     countdown.value--

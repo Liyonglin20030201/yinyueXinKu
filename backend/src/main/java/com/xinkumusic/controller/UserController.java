@@ -5,17 +5,13 @@ import com.xinkumusic.common.Constants;
 import com.xinkumusic.common.Result;
 import com.xinkumusic.entity.User;
 import com.xinkumusic.service.UserService;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
-import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 
-@Api(tags = "用户模块")
 @RestController
 @RequestMapping("/user")
 public class UserController {
@@ -23,7 +19,6 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @ApiOperation("用户注册")
     @PostMapping("/register")
     public Result<User> register(
             @RequestParam @NotBlank(message = "用户名不能为空") String username,
@@ -33,7 +28,6 @@ public class UserController {
         return Result.success("注册成功", user);
     }
 
-    @ApiOperation("用户登录")
     @PostMapping("/login")
     public Result<User> login(
             @RequestParam @NotBlank(message = "账号不能为空") String account,
@@ -42,7 +36,6 @@ public class UserController {
         return Result.success("登录成功", user);
     }
 
-    @ApiOperation("手机号登录")
     @PostMapping("/login/phone")
     public Result<User> loginByPhone(
             @RequestParam @NotBlank(message = "手机号不能为空") String phone,
@@ -51,7 +44,6 @@ public class UserController {
         return Result.success("登录成功", user);
     }
 
-    @ApiOperation("获取当前用户信息")
     @GetMapping("/info")
     public Result<User> getCurrentUser(HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
@@ -59,7 +51,6 @@ public class UserController {
         return Result.success(user);
     }
 
-    @ApiOperation("更新用户信息")
     @PutMapping("/info")
     public Result<User> updateInfo(@RequestBody User user, HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
@@ -68,7 +59,6 @@ public class UserController {
         return Result.success("更新成功", updatedUser);
     }
 
-    @ApiOperation("修改密码")
     @PutMapping("/password")
     public Result<Boolean> updatePassword(
             @RequestParam @NotBlank(message = "原密码不能为空") String oldPassword,
@@ -79,21 +69,18 @@ public class UserController {
         return Result.success("密码修改成功", result);
     }
 
-    @ApiOperation("检查用户名是否存在")
     @GetMapping("/check-username")
     public Result<Boolean> checkUsername(@RequestParam @NotBlank(message = "用户名不能为空") String username) {
         boolean exists = userService.checkUsernameExists(username);
         return Result.success(exists);
     }
 
-    @ApiOperation("检查手机号是否存在")
     @GetMapping("/check-phone")
     public Result<Boolean> checkPhone(@RequestParam @NotBlank(message = "手机号不能为空") String phone) {
         boolean exists = userService.checkPhoneExists(phone);
         return Result.success(exists);
     }
 
-    @ApiOperation("管理员获取用户列表")
     @GetMapping("/list")
     public Result<Page<User>> getUserList(
             @RequestParam(defaultValue = "1") Integer pageNum,
@@ -110,7 +97,6 @@ public class UserController {
         return Result.success(page);
     }
 
-    @ApiOperation("管理员禁用/启用用户")
     @PutMapping("/ban/{userId}")
     public Result<Boolean> banUser(
             @PathVariable @NotNull(message = "用户ID不能为空") Long userId,
