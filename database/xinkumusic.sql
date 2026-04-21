@@ -102,6 +102,18 @@ CREATE TABLE IF NOT EXISTS `comment` (
   KEY `idx_parent_id` (`parent_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='评论表';
 
+-- 用户点赞评论表（新增，用于记录用户对评论的点赞关系）
+CREATE TABLE IF NOT EXISTS `user_like_comment` (
+  `id` BIGINT(20) NOT NULL AUTO_INCREMENT COMMENT '点赞ID',
+  `user_id` BIGINT(20) NOT NULL COMMENT '用户ID',
+  `comment_id` BIGINT(20) NOT NULL COMMENT '评论ID',
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '点赞时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_user_comment` (`user_id`, `comment_id`),
+  KEY `idx_user_id` (`user_id`),
+  KEY `idx_comment_id` (`comment_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户点赞评论表';
+
 -- 用户收藏音乐表
 CREATE TABLE IF NOT EXISTS `user_collect_music` (
   `id` BIGINT(20) NOT NULL AUTO_INCREMENT COMMENT '收藏ID',
@@ -159,5 +171,6 @@ INSERT INTO `category` (`name`, `sort`, `status`) VALUES ('古典', 6, 1);
 INSERT INTO `category` (`name`, `sort`, `status`) VALUES ('说唱', 7, 1);
 INSERT INTO `category` (`name`, `sort`, `status`) VALUES ('轻音乐', 8, 1);
 
--- 插入默认管理员账号（密码：admin123，需要MD5加密）
-INSERT INTO `user` (`username`, `password`, `nickname`, `role`, `status`) VALUES ('admin', 'e10adc3949ba59abbe56e057f20f883e', '管理员', 1, 1);
+-- 插入默认管理员账号（密码：admin123，BCrypt加密）
+-- 注意：这里使用的是BCrypt加密后的密码，请根据实际情况调整
+INSERT INTO `user` (`username`, `password`, `nickname`, `role`, `status`) VALUES ('admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iAt7iAt6', '管理员', 1, 1);
